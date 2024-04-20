@@ -11,6 +11,12 @@ public:
     std::string showDetails();
 
 
+    std::string getPickupLocation() const;
+
+    std::string getReturnLocation() const;
+
+    std::string getCompany() const;
+
 private:
     std::string pickupLocation;
     std::string returnLocation;

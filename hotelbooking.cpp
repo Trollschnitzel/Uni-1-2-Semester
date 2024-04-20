@@ -1,6 +1,7 @@
 #include "hotelbooking.h"
 #include <exception>
 #include <stdexcept>
+#include "supportfunc.h"
 
 HotelBooking::HotelBooking(std::string id, double pr, std::string fd,std::string td, std::string h, std::string t):
     Booking{id, pr, fd, td}, hotel{h}, town{t}
@@ -16,9 +17,16 @@ HotelBooking::~HotelBooking(){}
 
 
 std::string HotelBooking::showDetails(){
-    return "Hotelreservierung im " + hotel + " in " + town + " vom "
-           + fromDate +" bis zum " + toDate + " Preis: " + std::to_string(price);
+    return "Buchung: " + id + " Hotelbuchung im " + hotel + " in " + town + " vom "
+           + formatDate(fromDate) +" bis zum " + formatDate(toDate) + " Preis: " + limitnumberofdecimalplaces(price);
 }
 
-//Hotelreservierung im Residence 1898 in Warschau vom 02.06.2021 bis zum 03.06.2021.
-//Preis: 256.02 Euro
+std::string HotelBooking::getHotel() const
+{
+    return hotel;
+}
+
+std::string HotelBooking::getTown() const
+{
+    return town;
+}

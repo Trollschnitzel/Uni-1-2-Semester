@@ -1,9 +1,10 @@
 #include "flightbooking.h"
+#include "supportfunc.h"
 #include <exception>
 #include <stdexcept>
 
 FlightBooking::FlightBooking
-(std::string id, double pr, std::string fd,std::string td, std::string fmD, std::string toD, std::string al) :
+    (std::string id, double pr, std::string fd,std::string td, std::string fmD, std::string toD, std::string al) :
     Booking{id, pr, fd, td}, fromDestination{fmD}, toDestination{toD}, airline{al}
 {
     if(3 != fmD.size()){
@@ -19,5 +20,20 @@ FlightBooking::FlightBooking
 FlightBooking::~FlightBooking(){}
 std::string FlightBooking::showDetails(){
     return "Buchung: " + id + " von " + fromDestination + " nach " + toDestination + " mit " + airline
-           + " am " + fromDate + " Preis: " + std::to_string(price);
+           + " am " + formatDate(fromDate) + " bis " + formatDate(toDate) + " Preis: " + limitnumberofdecimalplaces(price);
+}
+
+std::string FlightBooking::getFromDestination() const
+{
+    return fromDestination;
+}
+
+std::string FlightBooking::getToDestination() const
+{
+    return toDestination;
+}
+
+std::string FlightBooking::getAirline() const
+{
+    return airline;
 }

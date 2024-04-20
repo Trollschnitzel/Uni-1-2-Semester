@@ -11,6 +11,12 @@ public:
     ~TrainTicket();
     std::string showDetails();
     std::string connectingStations_as_strings()const;
+    std::string get_fDestination()const{return fromDestination;}
+    std::string get_tDestination()const{return toDestination;}
+    std::string get_dpTime()const{return departureTime;}
+
+    std::string getArrivalTime() const;
+
 private:
     std::string fromDestination;
     std::string toDestination;

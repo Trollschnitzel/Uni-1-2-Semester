@@ -1,44 +1,15 @@
+#include "frontend/travelagencyfrontend.h"
 #include <iostream>
-#include "travelagency.h"
+#include "backend/travelagency.h"
+#include <QApplication>
 
-
-
-int main()try
+int main(int argc, char *argv[])
 {
-    TravelAgency travelagency{};
+    QApplication a(argc, argv);
+    TravelAgency travelAgency{};
+    TravelAgencyFrontend w(&travelAgency);
+    w.show();
 
-    std::cout << "Moechtest du die Binaerdatei(waehle b) oder die Jsondatei(waehle j) auslesen lassen? Waehle Q/q zum beenden " << std::endl;
-
-    while(true){
-        std::string eingabe{};
-        std::cin  >> eingabe;
-        if(eingabe == "Q" || eingabe == "q"){
-            std::cout << "Das Programm wird beendet!" << std::endl;
-            break;
-        }
-        else if(eingabe == "b" || eingabe == "B"){
-            std::cout << "Die Binaerdatei wird ausgegeben! " << std::endl;
-            travelagency.readBinaryFile();
-            std::cout << "Möchtest du ebenfalls den Gesamtumsatz der Buchung oder die Binaerdatei auslesen?(Q = stop, b = Binaerdatei, ja(j), "
-                         "nein(n) für Gesamtumsatz " << std::endl;
-
-        }
-        else if(eingabe == "j" || eingabe == "J"){
-            std::cout << "Die Jsondatei wird ausgegeben! " << std::endl;
-            travelagency.readfile();
-            std::cout << "Moechtest du ebenfalls den Gesamtumsatz der Buchung oder die Jsondatei auslesen?(Q = stop, j = Jsondatei, ja(j), "
-                         "nein(n) für Gesamtumsatz " << std::endl;
-        }
-
-
-
-    }
-}
-catch(...){
-    std::cout << "Unbekannter Fehler!" << std::endl;
+    return a.exec();
 }
 
-
-
-//(std::string id, double pr, std::string fd,std::string td, std::string fDes,
-//std::string tDes, std::string dT, std::string aT, std::vector<std::string> cS

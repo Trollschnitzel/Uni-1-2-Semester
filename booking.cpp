@@ -1,4 +1,5 @@
 #include "booking.h"
+
 #include <exception>
 #include <stdexcept>
 
@@ -22,4 +23,8 @@ Booking::~Booking(){}
 
 std::string Booking::get_id(){
     return id;
+}
+
+double Booking::get_price(){
+    return price;
 }

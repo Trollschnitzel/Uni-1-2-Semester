@@ -11,6 +11,13 @@ public:
     virtual ~Booking();
     virtual std::string showDetails() = 0; //const wenn man nichts verändern will (außer löschen und pointer woadners hinzeigen lassen)
     std::string get_id();
+    double get_price();
+    std::string get_fdate(){
+        return fromDate;
+    }
+    std::string get_tdate(){
+        return toDate;
+    }
 protected:
     std::string id{};
     double price{};

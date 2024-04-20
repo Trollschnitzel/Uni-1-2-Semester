@@ -1,9 +1,10 @@
 #include "rentalcarreservation.h"
 #include <exception>
 #include <stdexcept>
+#include "supportfunc.h"
 
 RentalCarReservation::RentalCarReservation
-(std::string id, double pr, std::string fd,std::string td, std::string pL, std::string rL, std::string c):
+    (std::string id, double pr, std::string fd,std::string td, std::string pL, std::string rL, std::string c):
     Booking{id, pr, fd, td}, pickupLocation{pL}, returnLocation{rL}, company{c}
 {
     if(pickupLocation.empty()){
@@ -20,9 +21,21 @@ RentalCarReservation::~RentalCarReservation(){}
 
 std::string RentalCarReservation::showDetails(){
 
-    return "Mietwagenreservierung mit " + company + ". Abholung am " + fromDate + " in " + pickupLocation +
-           ". Rückgabe am " + toDate + " in " + returnLocation + ". Preis: " + std::to_string(price);
+    return "Buchung: " + id + "Mietwagenreservierung mit " + company + ", Abholung am " + formatDate(fromDate) + " in " + pickupLocation +
+           ". Rückgabe am " + formatDate(toDate) + " in " + returnLocation + ". Preis: " + limitnumberofdecimalplaces(price);
 }
 
-// Mietwagenreservierung mit Europcar. Abholung am 13.03.2021 in Hamburg Flughafen.
-//Rückgabe am 21.03.2021 in Aarhus Flughafen. Preis: 765.11 Euro
+std::string RentalCarReservation::getPickupLocation() const
+{
+    return pickupLocation;
+}
+
+std::string RentalCarReservation::getReturnLocation() const
+{
+    return returnLocation;
+}
+
+std::string RentalCarReservation::getCompany() const
+{
+    return company;
+}

@@ -1,4 +1,5 @@
 #include "trainticket.h"
+#include "supportfunc.h"
 #include <exception>
 #include <stdexcept>
 
@@ -35,11 +36,13 @@ std::string TrainTicket::connectingStations_as_strings()const{
     return stations;
 }
 
-std::string TrainTicket::showDetails(){
-
-    return "Zugticket von " + fromDestination + " nach " + toDestination + " am " + fromDate +
-           " um " + departureTime + " über " + connectingStations_as_strings() + ". Preis: " + std::to_string(price);
+std::string TrainTicket::getArrivalTime() const
+{
+    return arrivalTime;
 }
 
-// Zugticket von Mannheim Hbf nach Magdeburg Hbf am 19.10.2021 um 10:04 über
-// Erfurt Hbf, Halle(Saale) Hbf. Preis: 161.15 Euro
+std::string TrainTicket::showDetails(){
+
+    return "Buchung: " + id +" Ist ein Zugticket von " + fromDestination + " nach " + toDestination + " am " + formatDate(fromDate) +
+           " um " + departureTime + " über " + connectingStations_as_strings() + " Ankunft um " + arrivalTime + " bis zum " + formatDate(toDate) + ". Preis: " + limitnumberofdecimalplaces(price);
+}
